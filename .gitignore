@@ -1,0 +1,64 @@
+# Dataset (too large for GitHub)
+archive/
+archive (8)/
+*.zip
+*.tar.gz
+daicwoz/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Model files (exclude temporary, but keep final results)
+*.h5
+*.hdf5
+
+# Keep essential model files for results_FINAL
+!results_FINAL/*.pth
+!results_FINAL/*.pkl
+
+# IDE & Tools
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# React
+webapp-react/node_modules/
+webapp-react/build/
+webapp-react/.env
+webapp-react/npm-debug.log*
+webapp-react/yarn-debug.log*
+webapp-react/yarn-error.log*
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Test files
+test_*.py
+*_test.py
