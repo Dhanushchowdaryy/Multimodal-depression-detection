@@ -67,6 +67,240 @@
   font-size: 0.9rem;
 }
 
+/* API Status improvements */
+.api-status.online {
+  background: #d1fae5;
+  border-color: #10b981;
+}
+
+.api-status.online .status-indicator {
+  color: #065f46;
+}
+
+.api-status.offline {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+.api-status.offline .status-indicator {
+  color: #991b1b;
+}
+
+.status-dot.online {
+  background: #10b981;
+}
+
+.status-dot.offline {
+  background: #ef4444;
+}
+
+.status-dot.checking {
+  background: #f59e0b;
+}
+
+.refresh-btn {
+  background: white;
+  border: 2px solid currentColor;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Test Samples Section */
+.test-samples-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.test-samples-section .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.test-samples-section .section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.sample-count {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.samples-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sample-group {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.group-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid;
+}
+
+.group-title.depressed {
+  color: #dc2626;
+  border-color: #ef4444;
+}
+
+.group-title.not-depressed {
+  color: #059669;
+  border-color: #10b981;
+}
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.sample-card {
+  background: white;
+  border: 3px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sample-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sample-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sample-card.depressed {
+  border-color: #fecaca;
+}
+
+.sample-card.depressed:hover:not(:disabled) {
+  border-color: #ef4444;
+}
+
+.sample-card.depressed.selected {
+  border-color: #ef4444;
+  background: #fef2f2;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.sample-card.not-depressed {
+  border-color: #bbf7d0;
+}
+
+.sample-card.not-depressed:hover:not(:disabled) {
+  border-color: #10b981;
+}
+
+.sample-card.not-depressed.selected {
+  border-color: #10b981;
+  background: #ecfdf5;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.sample-id {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.sample-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sample-card.depressed .sample-label {
+  color: #dc2626;
+}
+
+.sample-card.not-depressed .sample-label {
+  color: #059669;
+}
+
+.sample-desc {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.sample-features {
+  font-size: 0.7rem;
+  background: #e2e8f0;
+  color: #475569;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+/* Result improvements */
+.result-value.expected {
+  font-size: 1.25rem;
+  color: #64748b;
+}
+
+.match-indicator {
+  padding: 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.match-indicator.correct {
+  background: #d1fae5;
+  color: #065f46;
+  border: 2px solid #10b981;
+}
+
+.match-indicator.incorrect {
+  background: #fef3c7;
+  color: #92400e;
+  border: 2px solid #f59e0b;
+}
+
+.upload-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .prediction-card {
   background: white;
   border-radius: 16px;

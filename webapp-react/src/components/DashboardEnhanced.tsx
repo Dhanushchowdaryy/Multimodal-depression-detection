@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MetricsData } from '../types';
 import PredictionPage from './PredictionPage';
+import ProfessionalVisualizations from './ProfessionalVisualizations';
 import './Dashboard.css';
 
 interface DashboardProps {
@@ -8,7 +9,7 @@ interface DashboardProps {
 }
 
 const DashboardEnhanced: React.FC<DashboardProps> = ({ metrics }) => {
-  const [activeTab, setActiveTab] = useState<'metrics' | 'visualizations' | 'prediction'>('metrics');
+  const [activeTab, setActiveTab] = useState<'metrics' | 'professional' | 'prediction'>('metrics');
 
   if (!metrics) {
     return <div>No data available</div>;
@@ -28,45 +29,6 @@ const DashboardEnhanced: React.FC<DashboardProps> = ({ metrics }) => {
     { name: 'Specificity', value: metrics.specificity.toFixed(4), unit: '', color: '#10b981' },
     { name: 'AUC-ROC', value: metrics.auc_roc.toFixed(4), unit: '', color: '#6366f1' },
     { name: 'Avg Precision', value: metrics.average_precision.toFixed(4), unit: '', color: '#14b8a6' },
-  ];
-
-  // Enhanced plots
-  const visualizations = [
-    {
-      title: 'Training & Validation Loss',
-      image: '/plots_enhanced/train_val_loss.png',
-      description: '150 epochs training progression - loss convergence'
-    },
-    {
-      title: 'Training & Validation Accuracy',
-      image: '/plots_enhanced/train_val_accuracy.png',
-      description: '150 epochs training progression - accuracy improvement'
-    },
-    {
-      title: 'ROC Curve',
-      image: '/plots_enhanced/roc_curve.png',
-      description: `Model discrimination capability (AUC = ${metrics.auc_roc.toFixed(3)})`
-    },
-    {
-      title: 'Precision-Recall Curve',
-      image: '/plots_enhanced/precision_recall_curve.png',
-      description: `Model precision vs recall trade-off (AP = ${metrics.average_precision.toFixed(3)})`
-    },
-    {
-      title: 'Confusion Matrix',
-      image: '/plots_enhanced/confusion_matrix_enhanced.png',
-      description: 'Classification results on real test patients'
-    },
-    {
-      title: 'All Performance Metrics',
-      image: '/plots_enhanced/metrics_bar_chart.png',
-      description: 'Complete overview of all 7 required metrics'
-    },
-    {
-      title: 'Training Progress',
-      image: '/plots_enhanced/training_progress.png',
-      description: 'Combined view of loss and accuracy over time'
-    }
   ];
 
   return (
@@ -99,19 +61,19 @@ const DashboardEnhanced: React.FC<DashboardProps> = ({ metrics }) => {
           className={`tab-button ${activeTab === 'metrics' ? 'active' : ''}`}
           onClick={() => setActiveTab('metrics')}
         >
-          📊 Metrics & Results
+          Metrics & Results
         </button>
         <button
-          className={`tab-button ${activeTab === 'visualizations' ? 'active' : ''}`}
-          onClick={() => setActiveTab('visualizations')}
+          className={`tab-button ${activeTab === 'professional' ? 'active' : ''}`}
+          onClick={() => setActiveTab('professional')}
         >
-          📈 Enhanced Visualizations
+          Evaluation Graphs
         </button>
         <button
           className={`tab-button ${activeTab === 'prediction' ? 'active' : ''}`}
           onClick={() => setActiveTab('prediction')}
         >
-          🔬 Clinical Prediction
+          Clinical Prediction
         </button>
       </div>
 
@@ -280,56 +242,8 @@ const DashboardEnhanced: React.FC<DashboardProps> = ({ metrics }) => {
         </>
       )}
 
-      {/* Visualizations Tab */}
-      {activeTab === 'visualizations' && (
-        <div className="visualizations-section">
-          <div className="visualizations-header">
-            <h2 className="section-title">Enhanced Visualizations</h2>
-            <p className="visualizations-subtitle">
-              Professional publication-ready plots showing model performance and training progression
-            </p>
-          </div>
-
-          <div className="visualizations-grid">
-            {visualizations.map((viz, index) => (
-              <div key={index} className="visualization-card">
-                <div className="visualization-header">
-                  <h3>{viz.title}</h3>
-                  <p>{viz.description}</p>
-                </div>
-                <div className="visualization-image-container">
-                  <img
-                    src={viz.image}
-                    alt={viz.title}
-                    className="visualization-image"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect fill="%23f0f0f0" width="400" height="300"/><text x="50%" y="50%" text-anchor="middle" fill="%23666">Image not available</text></svg>';
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Download Section */}
-          <div className="download-section">
-            <h3>Download All Visualizations</h3>
-            <p>All plots are available in high resolution (300 DPI) for publication or presentation use.</p>
-            <div className="download-grid">
-              {visualizations.map((viz, index) => (
-                <a
-                  key={index}
-                  href={viz.image}
-                  download={viz.image.split('/').pop()}
-                  className="download-button"
-                >
-                  📥 {viz.title}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Professional Visualizations Tab (50, 100, 150 Epochs) */}
+      {activeTab === 'professional' && <ProfessionalVisualizations />}
 
       {/* Prediction Tab */}
       {activeTab === 'prediction' && <PredictionPage />}

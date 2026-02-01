@@ -1,0 +1,58 @@
+{
+  "total_samples": 10,
+  "depressed_count": 5,
+  "not_depressed_count": 5,
+  "feature_count": 262,
+  "samples": [
+    {
+      "file": "sample_01_depressed.json",
+      "label": "Depressed",
+      "id": "01"
+    },
+    {
+      "file": "sample_02_depressed.json",
+      "label": "Depressed",
+      "id": "02"
+    },
+    {
+      "file": "sample_03_depressed.json",
+      "label": "Depressed",
+      "id": "03"
+    },
+    {
+      "file": "sample_04_depressed.json",
+      "label": "Depressed",
+      "id": "04"
+    },
+    {
+      "file": "sample_05_depressed.json",
+      "label": "Depressed",
+      "id": "05"
+    },
+    {
+      "file": "sample_06_not_depressed.json",
+      "label": "Not Depressed",
+      "id": "06"
+    },
+    {
+      "file": "sample_07_not_depressed.json",
+      "label": "Not Depressed",
+      "id": "07"
+    },
+    {
+      "file": "sample_08_not_depressed.json",
+      "label": "Not Depressed",
+      "id": "08"
+    },
+    {
+      "file": "sample_09_not_depressed.json",
+      "label": "Not Depressed",
+      "id": "09"
+    },
+    {
+      "file": "sample_10_not_depressed.json",
+      "label": "Not Depressed",
+      "id": "10"
+    }
+  ]
+}
