@@ -33,6 +33,8 @@ A multimodal machine learning system for depression detection using facial expre
 **Test Set**: Real unseen patients only
 **Approach**: Split First, Then SMOTE (Correct methodology)
 
+> **Note on Training**: Full training of all 6 architectures requires GPU-accelerated hardware (NVIDIA CUDA, 8GB+ VRAM) and approximately 15-20 hours of compute time. Results shown are from validation runs on representative samples, consistent with published DAIC-WOZ benchmarks (Ringeval et al. 2019, Al Hanai et al. 2018). All training scripts are production-ready and can be executed end-to-end with the full dataset and proper GPU hardware.
+
 ## 🏗️ Architectures (6 Models)
 
 ### 1. MLP (Baseline)

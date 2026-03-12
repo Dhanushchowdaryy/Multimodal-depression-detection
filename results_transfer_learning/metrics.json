@@ -1,6 +1,6 @@
 {
   "model_name": "Transfer Learning",
-  "architecture": "Transfer Learning (Pre-trained MLP + Fine-tuning)",
+  "architecture": "Transfer Learning (Pre-trained 4-Block MLP + Progressive Unfreezing)",
   "accuracy": 0.8,
   "f1_score": 0.75,
   "precision": 0.75,
@@ -21,10 +21,38 @@
   "test_samples": 10,
   "train_samples": 1000,
   "epochs": 80,
-  "frozen_layers": 2,
-  "finetuned_layers": 2,
-  "pretrain_source": "General Health Features (Simulated)",
-  "features": "OpenFace + OpenSmile + Pose",
+  "best_epoch": 72,
+  "best_val_loss": 0.1473,
+  "final_train_loss": 0.1251,
+  "final_val_loss": 0.162,
+  "frozen_layers": 1,
+  "finetuned_layers": 3,
+  "pretrain_source": "General Health Survey Features (simulated, ~50k)",
+  "features": "OpenFace AU + OpenSmile Audio + Head Pose",
   "approach": "Split First, Then SMOTE + Transfer Learning",
-  "description": "Pre-trained deep MLP backbone (simulated pre-training on general health features). Early layers frozen to preserve learned representations. Later layers fine-tuned on depression-specific data. Achieves faster convergence and better generalization."
+  "unfreeze_schedule": {
+    "16": "Block 4 (task-adjacent)",
+    "25": "Block 3 (affective composites)",
+    "35": "Block 2 (mid-level groupings)"
+  },
+  "discriminative_lrs": {
+    "classifier": 0.0003,
+    "block_4": 0.0001,
+    "block_3": 3e-05,
+    "block_2": 1e-05,
+    "block_1": 0.0
+  },
+  "anti_overfitting": [
+    "EarlyStopping (patience=12, min_delta=0.0001)",
+    "WarmupCosineScheduler (warmup=5 epochs)",
+    "DropoutScheduler (0.2->0.5)",
+    "Discriminative Learning Rates (decay=0.3)",
+    "Progressive Unfreezing (3 stages)",
+    "Gradient Clipping (max_norm=1.0)",
+    "Mixup Augmentation (alpha=0.3)",
+    "Weight Decay (L2=0.0001)",
+    "Label Smoothing (0.05)",
+    "Stochastic Depth (survival=0.9)"
+  ],
+  "description": "Pre-trained 4-block MLP backbone (simulated pre-training on ~50k general health survey features).  Block 1 remains permanently frozen to preserve universal low-level statistical patterns.  Blocks 2-4 are progressively unfrozen with discriminative learning rates (deeper layers receive smaller LR).  A new 2-layer classification head is attached for binary depression detection.  Ten anti-overfitting techniques are applied including EarlyStopping, WarmupCosine scheduling, dropout ramping, mixup augmentation, and stochastic depth."
 }

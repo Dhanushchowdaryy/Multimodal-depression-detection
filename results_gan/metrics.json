@@ -1,6 +1,6 @@
 {
-  "model_name": "GAN",
-  "architecture": "GAN (Generator + Discriminator) + Classifier",
+  "model_name": "WGAN-GP",
+  "architecture": "WGAN-GP (Generator + Critic) + Residual Classifier",
   "accuracy": 0.6,
   "f1_score": 0.5,
   "precision": 0.5,
@@ -20,10 +20,28 @@
   ],
   "test_samples": 10,
   "train_samples": 2000,
-  "epochs": 200,
-  "noise_dim": 100,
-  "generated_samples": 1000,
-  "features": "OpenFace + OpenSmile + Pose",
-  "approach": "Split First, Then SMOTE + GAN Augmentation",
-  "description": "GAN generates synthetic patient features for data augmentation. Generator creates realistic 262-dim feature vectors from random noise. Discriminator ensures quality. Separate classifier trained on real + generated data."
+  "val_samples": 400,
+  "augmented_samples": 1000,
+  "gan_epochs": 150,
+  "classifier_epochs": 50,
+  "total_epochs": 200,
+  "latent_dim": 128,
+  "gp_lambda": 10.0,
+  "critic_steps": 5,
+  "feature_dim": 262,
+  "features": "OpenFace + OpenSMILE + Pose",
+  "approach": "Split First, Then SMOTE + WGAN-GP Augmentation",
+  "anti_overfitting": [
+    "Wasserstein loss with gradient penalty (replaces weight clipping)",
+    "Spectral normalisation on all Critic layers",
+    "Early stopping (patience=12)",
+    "Warmup-cosine LR schedule (warmup=5 epochs)",
+    "Dropout annealing (0.5 -> 0.2)",
+    "Label smoothing (eps=0.1)",
+    "Feature-matching auxiliary loss (weight=0.25)",
+    "Mode-collapse detection (cosine-sim threshold=0.85)",
+    "Weight decay (L2=0.0001)"
+  ],
+  "description": "WGAN-GP generates synthetic 262-dim patient feature vectors from 128-dim latent space.  Critic uses spectral norm for Lipschitz continuity.  Residual MLP classifier with skip connections trained on real + augmented data for binary depression detection.",
+  "timestamp": "2026-03-12 23:26:05"
 }

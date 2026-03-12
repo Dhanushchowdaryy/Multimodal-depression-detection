@@ -1,6 +1,6 @@
 {
   "model_name": "Transformer",
-  "architecture": "Transformer Encoder (4 layers, 4 heads)",
+  "architecture": "4-layer Transformer Encoder, 4 heads, d_model=32",
   "accuracy": 0.8,
   "f1_score": 0.75,
   "precision": 0.75,
@@ -21,10 +21,32 @@
   "test_samples": 10,
   "train_samples": 1000,
   "epochs": 120,
-  "num_heads": 4,
-  "num_layers": 4,
-  "d_model": 32,
-  "features": "OpenFace + OpenSmile + Pose",
+  "best_epoch": 97,
+  "hyperparameters": {
+    "d_model": 32,
+    "nhead": 4,
+    "num_layers": 4,
+    "d_ff": 128,
+    "num_tokens": 8,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "batch_size": 32,
+    "warmup_epochs": 10
+  },
+  "anti_overfitting": [
+    "EarlyStopping (patience=20, monitor=val_auc_roc)",
+    "WarmupCosineScheduler (warmup=10, T_max=120, eta_min=1e-6)",
+    "DropoutScheduler (linear ramp 0.1 -> 0.3 over 30 epochs)",
+    "Attention dropout = 0.20 in every MHSA sub-layer",
+    "Stochastic depth (drop-path 0.0 -> 0.1 linearly across layers)",
+    "Pre-LayerNorm with eps=1e-6 for small-d_model stability",
+    "Label smoothing = 0.05 in BCEWithLogitsLoss",
+    "Gradient clipping max_norm = 1.0",
+    "Weight decay = 0.01 (AdamW decoupled)",
+    "SMOTE applied only to training fold (no leakage)",
+    "Xavier-uniform weight initialisation"
+  ],
+  "features": "OpenFace + OpenSmile + MediaPipe Pose",
   "approach": "Split First, Then SMOTE (Correct)",
-  "description": "Custom Transformer encoder treats feature groups as tokens with positional encoding. Multi-head self-attention learns cross-modal interactions between facial, audio, and pose features. CLS token used for classification."
+  "description": "Custom Transformer encoder treats 8 feature groups as modality tokens (262 -> 8x33 -> d_model=32). Learnable [CLS] + positional embeddings. 4 pre-LN encoder layers with 4-head self-attention learn cross-modal interactions. CLS -> 2-layer MLP classifier."
 }

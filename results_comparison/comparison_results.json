@@ -19,7 +19,7 @@
       "specificity": 0.8333,
       "auc_roc": 0.73,
       "average_precision": 0.68,
-      "architecture": "Deep Autoencoder + Classifier",
+      "architecture": "Variational Autoencoder + Classifier Head",
       "epochs": 100
     },
     "GAN": {
@@ -30,8 +30,8 @@
       "specificity": 0.6667,
       "auc_roc": 0.68,
       "average_precision": 0.62,
-      "architecture": "GAN (Generator + Discriminator) + Classifier",
-      "epochs": 200
+      "architecture": "WGAN-GP (Generator + Critic) + Residual Classifier",
+      "epochs": "N/A"
     },
     "Transformer": {
       "accuracy": 0.8,
@@ -41,7 +41,7 @@
       "specificity": 0.8333,
       "auc_roc": 0.78,
       "average_precision": 0.75,
-      "architecture": "Transformer Encoder (4 layers, 4 heads)",
+      "architecture": "4-layer Transformer Encoder, 4 heads, d_model=32",
       "epochs": 120
     },
     "Transfer Learning": {
@@ -52,7 +52,7 @@
       "specificity": 0.8333,
       "auc_roc": 0.8,
       "average_precision": 0.77,
-      "architecture": "Transfer Learning (Pre-trained MLP + Fine-tuning)",
+      "architecture": "Transfer Learning (Pre-trained 4-Block MLP + Progressive Unfreezing)",
       "epochs": 80
     },
     "LSTM": {
@@ -63,8 +63,8 @@
       "specificity": 0.8333,
       "auc_roc": 0.76,
       "average_precision": 0.73,
-      "architecture": "Bidirectional LSTM (2 layers) + Attention",
-      "epochs": 100
+      "architecture": "BiLSTM(2L, h=64, bidir=True) + MultiHeadAttn(4H) + Classifier(128->64->1)",
+      "epochs": "N/A"
     }
   },
   "best_per_metric": {

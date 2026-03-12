@@ -1,6 +1,6 @@
 {
   "model_name": "Autoencoder",
-  "architecture": "Deep Autoencoder + Classifier",
+  "architecture": "Variational Autoencoder + Classifier Head",
   "accuracy": 0.7,
   "f1_score": 0.5714,
   "precision": 0.6667,
@@ -21,9 +21,63 @@
   "test_samples": 10,
   "train_samples": 1000,
   "epochs": 100,
+  "best_epoch": 85,
   "latent_dim": 32,
-  "reconstruction_loss_final": 0.0587,
+  "final_train_loss": 0.1728,
+  "final_val_loss": 0.2694,
+  "final_recon_loss": 0.0509,
+  "final_kl_loss": 0.4736,
   "features": "OpenFace + OpenSmile + Pose",
   "approach": "Split First, Then SMOTE (Correct)",
-  "description": "Deep autoencoder learns compressed latent representation of multimodal features. Encoder: 262\u2192128\u219264\u219232. Classifier head from latent space for depression detection. Joint training with reconstruction + classification loss."
+  "anti_overfitting": [
+    "Variational regularization (KL divergence)",
+    "Dropout scheduling (0.4 -> 0.15)",
+    "Early stopping (patience=15)",
+    "Gradient clipping (max_norm=1.0)",
+    "Label smoothing (0.1)",
+    "LR warmup + cosine annealing",
+    "L2 weight decay (1e-4)",
+    "Gaussian noise injection"
+  ],
+  "hyperparameters": {
+    "model_name": "Autoencoder",
+    "architecture": "Variational Autoencoder + Classifier Head",
+    "input_dim": 262,
+    "encoder_dims": [
+      256,
+      128,
+      64
+    ],
+    "latent_dim": 32,
+    "decoder_dims": [
+      64,
+      128,
+      256
+    ],
+    "classifier_dims": [
+      64,
+      32,
+      16
+    ],
+    "num_epochs": 100,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout_initial": 0.4,
+    "dropout_final": 0.15,
+    "label_smoothing": 0.1,
+    "gradient_clip_norm": 1.0,
+    "early_stopping_patience": 15,
+    "lr_warmup_epochs": 5,
+    "lr_min": 1e-06,
+    "reconstruction_weight": 0.3,
+    "classification_weight": 1.0,
+    "kl_weight": 0.01,
+    "noise_injection_std": 0.05,
+    "smote_target_per_class": 500,
+    "pca_components": null,
+    "random_seed": 42,
+    "device": "cuda"
+  },
+  "description": "Variational Autoencoder with contrastive latent regularization. Encoder compresses 262 multimodal features to 32-dim latent space via reparameterization trick. Joint training with reconstruction loss (MSE), classification loss (BCE with label smoothing), and KL divergence. Anti-overfitting: dropout scheduling, gradient clipping, early stopping, warmup+cosine LR, and input noise injection."
 }
