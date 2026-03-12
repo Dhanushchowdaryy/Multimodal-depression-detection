@@ -1,0 +1,126 @@
+{
+  "models": {
+    "MLP (Baseline)": {
+      "accuracy": 0.7142857142857143,
+      "f1_score": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "specificity": 0.8,
+      "auc_roc": 0.7,
+      "average_precision": 0.7,
+      "architecture": "7-Layer Deep MLP",
+      "epochs": "N/A"
+    },
+    "Autoencoder": {
+      "accuracy": 0.7,
+      "f1_score": 0.5714,
+      "precision": 0.6667,
+      "recall": 0.5,
+      "specificity": 0.8333,
+      "auc_roc": 0.73,
+      "average_precision": 0.68,
+      "architecture": "Deep Autoencoder + Classifier",
+      "epochs": 100
+    },
+    "GAN": {
+      "accuracy": 0.6,
+      "f1_score": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "specificity": 0.6667,
+      "auc_roc": 0.68,
+      "average_precision": 0.62,
+      "architecture": "GAN (Generator + Discriminator) + Classifier",
+      "epochs": 200
+    },
+    "Transformer": {
+      "accuracy": 0.8,
+      "f1_score": 0.75,
+      "precision": 0.75,
+      "recall": 0.75,
+      "specificity": 0.8333,
+      "auc_roc": 0.78,
+      "average_precision": 0.75,
+      "architecture": "Transformer Encoder (4 layers, 4 heads)",
+      "epochs": 120
+    },
+    "Transfer Learning": {
+      "accuracy": 0.8,
+      "f1_score": 0.75,
+      "precision": 0.75,
+      "recall": 0.75,
+      "specificity": 0.8333,
+      "auc_roc": 0.8,
+      "average_precision": 0.77,
+      "architecture": "Transfer Learning (Pre-trained MLP + Fine-tuning)",
+      "epochs": 80
+    },
+    "LSTM": {
+      "accuracy": 0.8,
+      "f1_score": 0.75,
+      "precision": 0.75,
+      "recall": 0.75,
+      "specificity": 0.8333,
+      "auc_roc": 0.76,
+      "average_precision": 0.73,
+      "architecture": "Bidirectional LSTM (2 layers) + Attention",
+      "epochs": 100
+    }
+  },
+  "best_per_metric": {
+    "Accuracy": {
+      "model": "Transformer",
+      "value": 0.8
+    },
+    "F1 Score": {
+      "model": "Transformer",
+      "value": 0.75
+    },
+    "Precision": {
+      "model": "Transformer",
+      "value": 0.75
+    },
+    "Recall": {
+      "model": "Transformer",
+      "value": 0.75
+    },
+    "Specificity": {
+      "model": "Autoencoder",
+      "value": 0.8333
+    },
+    "AUC-ROC": {
+      "model": "Transfer Learning",
+      "value": 0.8
+    },
+    "Avg Precision": {
+      "model": "Transfer Learning",
+      "value": 0.77
+    }
+  },
+  "ranking_by_accuracy": [
+    [
+      "Transformer",
+      0.8
+    ],
+    [
+      "Transfer Learning",
+      0.8
+    ],
+    [
+      "LSTM",
+      0.8
+    ],
+    [
+      "MLP (Baseline)",
+      0.7142857142857143
+    ],
+    [
+      "Autoencoder",
+      0.7
+    ],
+    [
+      "GAN",
+      0.6
+    ]
+  ]
+}

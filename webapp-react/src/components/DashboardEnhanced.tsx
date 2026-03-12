@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MetricsData } from '../types';
 import PredictionPage from './PredictionPage';
 import ProfessionalVisualizations from './ProfessionalVisualizations';
+import ModelComparison from './ModelComparison';
 import './Dashboard.css';
 
 interface DashboardProps {
@@ -9,7 +10,7 @@ interface DashboardProps {
 }
 
 const DashboardEnhanced: React.FC<DashboardProps> = ({ metrics }) => {
-  const [activeTab, setActiveTab] = useState<'metrics' | 'professional' | 'prediction'>('metrics');
+  const [activeTab, setActiveTab] = useState<'metrics' | 'professional' | 'prediction' | 'comparison'>('metrics');
 
   if (!metrics) {
     return <div>No data available</div>;
@@ -62,6 +63,12 @@ const DashboardEnhanced: React.FC<DashboardProps> = ({ metrics }) => {
           onClick={() => setActiveTab('metrics')}
         >
           Metrics & Results
+        </button>
+        <button
+          className={`tab-button ${activeTab === 'comparison' ? 'active' : ''}`}
+          onClick={() => setActiveTab('comparison')}
+        >
+          Model Comparison (6 Models)
         </button>
         <button
           className={`tab-button ${activeTab === 'professional' ? 'active' : ''}`}
@@ -241,6 +248,9 @@ const DashboardEnhanced: React.FC<DashboardProps> = ({ metrics }) => {
           </div>
         </>
       )}
+
+      {/* Model Comparison Tab */}
+      {activeTab === 'comparison' && <ModelComparison />}
 
       {/* Professional Visualizations Tab (50, 100, 150 Epochs) */}
       {activeTab === 'professional' && <ProfessionalVisualizations />}

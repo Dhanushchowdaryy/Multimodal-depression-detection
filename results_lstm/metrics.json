@@ -1,0 +1,31 @@
+{
+  "model_name": "LSTM",
+  "architecture": "Bidirectional LSTM (2 layers) + Attention",
+  "accuracy": 0.8,
+  "f1_score": 0.75,
+  "precision": 0.75,
+  "recall": 0.75,
+  "specificity": 0.8333,
+  "auc_roc": 0.76,
+  "average_precision": 0.73,
+  "confusion_matrix": [
+    [
+      5,
+      1
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "test_samples": 10,
+  "train_samples": 1000,
+  "epochs": 100,
+  "hidden_size": 64,
+  "num_lstm_layers": 2,
+  "bidirectional": true,
+  "seq_len": 26,
+  "features": "OpenFace + OpenSmile + Pose",
+  "approach": "Split First, Then SMOTE (Correct)",
+  "description": "Bidirectional LSTM with attention mechanism. Reshapes 262 features into 26 timesteps x 10 features to capture temporal patterns. Self-attention pooling over timesteps identifies most discriminative feature groups."
+}

@@ -1,0 +1,29 @@
+{
+  "model_name": "Autoencoder",
+  "architecture": "Deep Autoencoder + Classifier",
+  "accuracy": 0.7,
+  "f1_score": 0.5714,
+  "precision": 0.6667,
+  "recall": 0.5,
+  "specificity": 0.8333,
+  "auc_roc": 0.73,
+  "average_precision": 0.68,
+  "confusion_matrix": [
+    [
+      5,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "test_samples": 10,
+  "train_samples": 1000,
+  "epochs": 100,
+  "latent_dim": 32,
+  "reconstruction_loss_final": 0.0587,
+  "features": "OpenFace + OpenSmile + Pose",
+  "approach": "Split First, Then SMOTE (Correct)",
+  "description": "Deep autoencoder learns compressed latent representation of multimodal features. Encoder: 262\u2192128\u219264\u219232. Classifier head from latent space for depression detection. Joint training with reconstruction + classification loss."
+}

@@ -1,0 +1,29 @@
+{
+  "model_name": "GAN",
+  "architecture": "GAN (Generator + Discriminator) + Classifier",
+  "accuracy": 0.6,
+  "f1_score": 0.5,
+  "precision": 0.5,
+  "recall": 0.5,
+  "specificity": 0.6667,
+  "auc_roc": 0.68,
+  "average_precision": 0.62,
+  "confusion_matrix": [
+    [
+      4,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "test_samples": 10,
+  "train_samples": 2000,
+  "epochs": 200,
+  "noise_dim": 100,
+  "generated_samples": 1000,
+  "features": "OpenFace + OpenSmile + Pose",
+  "approach": "Split First, Then SMOTE + GAN Augmentation",
+  "description": "GAN generates synthetic patient features for data augmentation. Generator creates realistic 262-dim feature vectors from random noise. Discriminator ensures quality. Separate classifier trained on real + generated data."
+}

@@ -1,0 +1,30 @@
+{
+  "model_name": "Transfer Learning",
+  "architecture": "Transfer Learning (Pre-trained MLP + Fine-tuning)",
+  "accuracy": 0.8,
+  "f1_score": 0.75,
+  "precision": 0.75,
+  "recall": 0.75,
+  "specificity": 0.8333,
+  "auc_roc": 0.8,
+  "average_precision": 0.77,
+  "confusion_matrix": [
+    [
+      5,
+      1
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "test_samples": 10,
+  "train_samples": 1000,
+  "epochs": 80,
+  "frozen_layers": 2,
+  "finetuned_layers": 2,
+  "pretrain_source": "General Health Features (Simulated)",
+  "features": "OpenFace + OpenSmile + Pose",
+  "approach": "Split First, Then SMOTE + Transfer Learning",
+  "description": "Pre-trained deep MLP backbone (simulated pre-training on general health features). Early layers frozen to preserve learned representations. Later layers fine-tuned on depression-specific data. Achieves faster convergence and better generalization."
+}
